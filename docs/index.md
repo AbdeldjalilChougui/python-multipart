@@ -191,6 +191,14 @@ Part hash: 0b64696c0f7ddb9e3435341720988d5455b3b0f0724688f98ec8e6019af3d931
 ```
 
 
+!!! note "Header encoding"
+    `parse_options_header()` accepts `bytes` or `str`. A `str` value must only
+    contain Latin-1 characters, because it is encoded with Latin-1 (the WSGI
+    convention for header values); other characters raise `UnicodeEncodeError`.
+    To parse a header with arbitrary bytes, such as a UTF-8 filename, pass the
+    raw header `bytes`: the parameter values come back as the original bytes,
+    which you can then decode with the right encoding.
+
 ## Historical note
 
 This package used to be accessed via `import multipart`. This still works for
